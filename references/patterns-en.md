@@ -1,6 +1,6 @@
 # English patterns
 
-Patterns are numbered strongest and most frequent first. EN-1 to EN-5 justify an edit on one sighting. Patterns marked *weak alone* count only when other tells share the passage.
+Patterns are numbered strongest and most frequent first. EN-1 to EN-5 justify an edit on one sighting, except in informal writing, which needs two unrelated tells (see "When not to act" in `SKILL.md`). No pattern applies inside a direct quotation. Patterns marked *weak alone* count only when other tells share the passage.
 
 ## A. Staging instead of stating
 
@@ -20,7 +20,7 @@ Patterns are numbered strongest and most frequent first. EN-1 to EN-5 justify an
 
 **Watch for:** a one-sentence paragraph that repeats the paragraph above; "That's the point." "Let that sink in." "Read that again."; a line after an example that explains the example ("That's the power of habit."); a row of fragments ("No meetings. No email. Just work."); "every. single. day."
 
-**Fix:** Cut a closer that repeats or explains. Keep it if it adds a new fact. Merge fragments into one sentence with a specific claim.
+**Fix:** Cut a closer that repeats or explains. Keep it if it adds a new fact. Merge fragments into one sentence with a specific claim. Check your own draft for this too: do not break a plain sentence into fragments to make it sound human.
 
 **Before:**
 > We cut the build from 14 minutes to 3. Three minutes. That's the difference between waiting and shipping.
@@ -96,6 +96,14 @@ Patterns are numbered strongest and most frequent first. EN-1 to EN-5 justify an
 
 **Rule:** The final text has no em dashes (—), en dashes used as dashes (–), or ` -- ` unless the writer's sample uses them; then match the sample's rate. Use a comma, period, colon, or parentheses. Leave code, paths, and URLs alone. One dash is *weak alone*.
 
+**Keep:** the dash or hyphen in a range or score, in the form the source uses (20–25 °C, 2019–2023, pp. 12–18, 3–1), and every dash inside a direct quotation.
+
+**Before:**
+> The greenhouse — built in 2019 — stays at 20–25 °C.
+
+**After:**
+> The greenhouse, built in 2019, stays at 20–25 °C.
+
 ### EN-9. Stacked qualifiers *(weak alone)*
 
 **Watch for:** could potentially, may possibly, arguably might, it's worth noting that it could.
@@ -162,7 +170,7 @@ Patterns are numbered strongest and most frequent first. EN-1 to EN-5 justify an
 
 ### EN-19. Curly quotes *(weak alone)*
 
-**Fix:** Use the quote style the target format uses.
+**Fix:** Use the quote style the target format uses. Leave the marks around a direct quotation as they are.
 
 ## E. Leftovers from the chat
 
