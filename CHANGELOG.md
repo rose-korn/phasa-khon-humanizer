@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- README.md and README.th.md now open with an animated before-and-after example and show two diagrams: how the skill handles a text, and what it changes or keeps (`assets/`). Each image has an English and a Thai version, and a still picture for readers who turn off motion. No change to the skill.
+
 ## 0.5.0
 
 Four rules based on ideas in blader/humanizer 4.1.0 and 5.0.0, written for Thai and English. No new patterns. The full evaluation has not been run on this version.
