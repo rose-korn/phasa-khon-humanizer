@@ -83,6 +83,12 @@ To match your voice, add two or three paragraphs of your own writing before the 
 | [`references/patterns-en.md`](references/patterns-en.md) | English patterns |
 | [`references/mixed-th-en.md`](references/mixed-th-en.md) | Rules for text that mixes Thai and English |
 
+## Test results
+
+<p align="center"><img src="assets/results-en.svg" width="800" alt="Tested on three scripts, from ChatGPT, Claude and Gemini. “Not X but Y” went from 14 to 2, สามารถ (can) from 18 to 0, and มัน (it) for things from 9 to 0. 349 of 355 facts were kept unchanged (98.3%), and no facts were added. v0.5.0, 3 Thai narration scripts on PM2.5, Dec 2026, checked by AI, fact count approximate."></p>
+
+This is a small test, checked by AI. The texts, the rewrites, and the larger tests are in [tests/eval](tests/eval/README.md).
+
 ## The patterns
 
 ### Thai
