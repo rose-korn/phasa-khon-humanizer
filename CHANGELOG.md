@@ -3,6 +3,7 @@
 ## Unreleased
 
 - README.md and README.th.md now open with an animated before-and-after example and show two diagrams: how the skill handles a text, and what it changes or keeps (`assets/`). Each image has an English and a Thai version, and a still picture for readers who turn off motion. No change to the skill.
+- Both READMEs show results from three long narration scripts (texts 54–56 in `tests/eval/longform/`) rewritten with 0.5.0: 349 of 355 facts kept unchanged and none added. The 30-text evaluation has still not been run on 0.5.0.
 
 ## 0.5.0
 

@@ -32,14 +32,29 @@ The rounds tuned the skill on these 30 texts, so they can overfit. `holdout/` ha
 
 `longform/` has three long Thai articles (51–53) on arsenic in the Kok, Sai, and Mekong rivers, from Claude, Gemini, and ChatGPT. They are 3,700 to 8,400 characters each; every text in the other sets is under 1,800. Text 51 is a script meant to be read aloud and cites real sources; 52 and 53 are generic and give no measurements.
 
-Score a version on this set with `eval.py --longform` and the steps below; with three texts there are six trials, so use two judges.
+Three more texts (54–56) are narration scripts on PM2.5 in northern Thailand, from ChatGPT, Gemini, and Claude, all from one prompt (`longform/briefs.tsv`). Only the spoken text is kept: titles, stage directions, section headings, and source lists are removed.
+
+Score a version on this set with `eval.py --longform` and the steps below; three texts make six trials, so use two judges.
 
 | Version | Rewrite judged human-written | Texts won in both orders | Facts kept | Facts lost | Facts added |
 |---|---|---|---|---|---|
 | v0.4.2 | 6/6 | 3/3 | 205/229 = 89.5% | 4 | 0 |
 | v0.4.3 | 6/6 | 3/3 | 203/212 = 95.8% | 0 | 0 |
+| v0.5.0, texts 54–56 | 6/6 | 3/3 | 349/355 = 98.3% | 1 | 0 |
 
 The v0.4.2 rewrites came from a single agent session that also tested the skill, not from fresh agents, and its first draft cut the script's rhetorical questions and shifted hedges in the middle of the articles. Those misses led to the v0.4.3 changes. The v0.4.3 rewrites came from fresh agents as in step 1 below. Each version had its own fact checker, so the unit counts differ. Most remaining changes in v0.4.3 are small shifts in certainty or cause, such as "โดยไม่มีนักท่องเที่ยว" becoming "เพราะไม่มีนักท่องเที่ยว". Six trials are too few to separate the win rates; the fact numbers are the useful signal here.
+
+The v0.5.0 row uses other texts, so do not read it as a gain over v0.4.3. Texts 51–53 were not run on v0.5.0. The judges had low confidence (2 or 3 of 5), and the Claude script was only lightly edited. The unit counts are approximate.
+
+Three tells counted by hand and by search in texts 54–56, before and after:
+
+| Tell | 54 ChatGPT | 55 Gemini | 56 Claude | Total |
+|---|---|---|---|---|
+| "ไม่ใช่ X แต่ Y" and its variants | 5 → 1 | 8 → 1 | 1 → 0 | 14 → 2 |
+| "สามารถ" | 15 → 0 | 3 → 0 | 0 → 0 | 18 → 0 |
+| "มัน" for a thing | 0 → 0 | 5 → 0 | 4 → 0 | 9 → 0 |
+
+This is not a ranking of the chatbots. The judges and rewriters are Claude models, so they cannot rank a Claude text fairly.
 
 ### What each round changed
 
@@ -61,7 +76,7 @@ What this does not show: the judges and fact checkers are AI, and the comparison
 - `runs/<version>/judgments.tsv`: each judge's answers.
 - `runs/<version>/facts.tsv`: the fact check, one row per text. `runs/v0.3.0/facts-strict.tsv` re-checks v0.3.0 with the stricter prompt.
 - `holdout/`: 20 more texts with the same layout, kept out of tuning. Run `eval.py --holdout build|score <version>` for them.
-- `longform/`: three long articles with the same layout. Run `eval.py --longform build|score <version>` for them.
+- `longform/`: six long texts with the same layout, except that 54–56 have no `raw/` copy. `eval.py --longform build <version>` needs a rewrite of every text in `inputs/clean/`; `score` works on any subset.
 - `eval.py`: builds the trials and prints the scores.
 
 ## How to run
