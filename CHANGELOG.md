@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.0
+
+Four rules based on ideas in blader/humanizer 4.1.0 and 5.0.0, written for Thai and English. No new patterns. The full evaluation has not been run on this version.
+
+- Quoted speech and quoted passages are copied character for character, including punctuation, dashes, and quote marks (`SKILL.md`, EN-19, both pattern files).
+- Dashes and hyphens in number ranges and scores stay, such as 20–25 °C or 9.00-17.00 น. (`SKILL.md`, EN-8, TH-15).
+- Informal writing such as chats, rants, and personal reviews is left alone unless it has two unrelated tells or chatbot residue, and complaints keep their full force (`SKILL.md`, both pattern files).
+- The draft check looks for drama the rewrite itself created: a plain sentence cut into short fragments, or a punchline the source lacks (`SKILL.md`, EN-2, TH-3).
+- Two new worked examples: `examples/th-angry-review.md` (left unchanged) and `examples/th-news-quote-range.md`.
+- Still not adopted: upstream lets the skill add true facts the source lacks. This skill keeps its rule against added facts.
+
 ## 0.4.3
 
 Fixes from a first test on three long Thai articles (`tests/eval/longform/`). No change to the patterns.
