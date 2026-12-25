@@ -4,6 +4,8 @@
 
 Phasa Khon Humanizer rewrites AI-sounding **Thai** and **English** text so it reads like a person wrote it, without changing what it says. "พูดภาษาคน" (*phut phasa khon*, "speak human") is a Thai idiom for saying something plainly. It is an Agent Skill, so it works in Claude Code, Claude.ai, Codex, Cursor, and any other agent that supports skills.
 
+<p align="center"><img src="assets/hero-en.svg" width="800" alt="An AI-sounding product post. The tells are struck out, and the facts move down into this rewrite: Smart Folders are out today for all Pro users. They sort your files automatically, search is instant, and your folders sync across devices."></p>
+
 **Before (Thai):**
 > ในยุคปัจจุบันที่ร้านกาแฟเกิดขึ้นมากมาย ปฏิเสธไม่ได้ว่าการหาร้านที่ใช่นั้นไม่ใช่เรื่องง่าย ... ร้านนี้ไม่ใช่แค่ร้านกาแฟ แต่คือพื้นที่แห่งความสุขที่ตอบโจทย์ทุกไลฟ์สไตล์ ... นอกจากนี้ เมล็ดกาแฟของร้านยังถูกคัดสรรมาอย่างพิถีพิถันจากดอยสะเก็ด ... กล่าวโดยสรุป ... บอกเลยว่าห้ามพลาด!
 
@@ -25,6 +27,8 @@ Thai AI text has tells that English lists miss:
 - **Typography.** English punctuation and em dashes in Thai prose, and an English term in brackets after every Thai term.
 
 Mixing English words into Thai is normal and is not treated as a tell. The skill keeps the writer's loanwords and their ครับ or ค่ะ.
+
+<p align="center"><img src="assets/keeps-changes-en.svg" width="800" alt="Changed or cut: stock openers and closers, connectors, translated Thai, long dashes, bold labels and emoji, chatbot leftovers. Kept: names, numbers, dates, quotations, words like may and probably, placeholders, Thai particles, and English words in Thai text."></p>
 
 ## Installation
 
@@ -68,6 +72,8 @@ Does this caption sound like AI? [caption]
 To match your voice, add two or three paragraphs of your own writing before the text. The skill follows your sentence length, particles, loanwords, and punctuation.
 
 ## How it works
+
+<p align="center"><img src="assets/workflow-en.svg" width="800" alt="Five steps: find the language and read only its pattern files, mark the AI tells, draft, check that no fact was lost or added, and return the final text with a list to verify."></p>
 
 `SKILL.md` holds the shared workflow: mark the tells, draft, check that no fact was added or lost, and write the final version. The agent then reads only the pattern file for the language it finds, which keeps the prompt short:
 
