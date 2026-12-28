@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.5.1
 
+Two fixes from the narration-script test on 0.5.0.
+
+- Verbs keep their status: something being set up does not become something that exists, and planned, under way, and done stay as they were. A metaphor does not become a literal claim (`SKILL.md`, TH-7).
+- When a script has a set running time or length and the rewrite is more than 10% shorter, the skill says what percentage is left. It never pads the text (`SKILL.md`).
 - README.md and README.th.md now open with an animated before-and-after example and show two diagrams: how the skill handles a text, and what it changes or keeps (`assets/`). Each image has an English and a Thai version, and a still picture for readers who turn off motion. No change to the skill.
 - Both READMEs show results from three long narration scripts (texts 54–56 in `tests/eval/longform/`) rewritten with 0.5.0: 349 of 355 facts kept unchanged and none added. The 30-text evaluation has still not been run on 0.5.0.
 
