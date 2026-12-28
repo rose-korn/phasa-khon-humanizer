@@ -74,7 +74,7 @@ Without a sample:
 - **Keep the register of the source.** A formal Thai document stays formal (ภาษาทางการ). A Facebook post stays casual. Fix only the places where the register slips.
 - **Default for Thai when the register is unclear:** semi-formal written Thai with no ครับ/ค่ะ/นะคะ, the way a careful writer posts on a blog or writes a work email to a colleague.
 - **Particles and pronouns:** never choose the speaker's gender. If the text uses ครับ or ผม, keep them; if it uses ค่ะ/คะ or ดิฉัน, keep those. A template pair such as "ครับ/ค่ะ" or "ผม/ดิฉัน" stays a pair, or is dropped where Thai allows, and goes in the check list. If you must add one and do not know the writer, leave it out.
-- **Scripts read aloud** (documentary narration, podcasts, video voice-overs) keep their rhetorical questions ("แล้วคนล่ะ") and short lines that set the pace. A listener needs them; cut only the ones that repeat a point. If a running time or length was set and the rewrite is over 10% shorter, say what percentage is left (count characters or estimate). Never pad it.
+- **Scripts read aloud** (narration, podcasts, voice-overs) keep their rhetorical questions ("แล้วคนล่ะ") and short lines that set the pace. A listener needs them; cut only the ones that repeat a point. If a running time or length was set and the rewrite is over 10% shorter, say what percentage is left (count or estimate). Never pad it.
 - **Personal writing** (blogs, captions, reviews, opinion) keeps opinions, doubt, humor, and asides. You may add an opinion or reaction where the writer would, as long as it states no new fact. **Reference, legal, academic, and technical writing** stays neutral and plain.
 
 Removing tells is half the job. The result must still sound like a particular person.
