@@ -6,7 +6,7 @@ A repeatable test of how human the rewrites read and how well they keep facts. R
 
 Same 30 Thai texts in every run. AI judges, blind, each text shown twice with A and B swapped (60 trials). Ranges are 95% confidence intervals.
 
-| Version | Rewrite judged human-written | Texts won in both orders | Facts kept | Texts with no fact errors | Facts added | Placeholders filled |
+| Version | Rewrite picked over the original | Texts won in both orders | Facts kept | Texts with no fact errors | Facts added | Placeholders filled |
 |---|---|---|---|---|---|---|
 | v0.2.0 | 52/60 = 87% (76–93%) | 25/30 | 331/344 = 96.2% | – | 6 | 0 |
 | v0.3.0 | 57/60 = 95% (86–98%) | 27/30 | 382/395 = 96.7% | 20/30 | 0 | 0 |
@@ -19,11 +19,33 @@ In v0.2.0, 5 of the 6 added facts came from texts 02 and 10, where the rewrite k
 
 From round 1 on, the fact check is stricter: it also counts a dropped degree word (มาก, ทุก), a dropped condition or reason, and a changed speaker. Compare the rounds with the "v0.3.0, strict check" row, not with the v0.3.0 row above it.
 
+### v0.5.0 and v0.5.1 on Opus 5.6
+
+Rewriters, judges, and fact checkers all ran on `claude-opus-5-6`. Earlier rows used other models, so do not compare them with this table.
+
+| Set | Version | Rewrite picked over the original | Texts won in both orders | Facts kept | Texts with no fact errors | Facts added |
+|---|---|---|---|---|---|---|
+| Tuning, 30 texts | v0.5.0 | not judged | – | 443/447 = 99.1% | 27/30 | 0 |
+| Held-out, 20 texts | v0.5.0 | 40/40 | 20/20 | 397/407 = 97.5% | 13/20 | 0 |
+| Held-out, 20 texts | v0.5.1 | 40/40 | 20/20 | 402/407 = 98.8% | 16/20 | 0 |
+| Long, 6 texts | v0.5.0 | 12/12 | 6/6 | 717/729 = 98.4% | 1/6 | 1 |
+| Long, 6 texts | v0.5.1 | 12/12 | 6/6 | 720/729 = 98.8% | 0/6 | 1 |
+
+- **The gain is small.** Fact errors fell from 22 to 14 of 1,136 across the held-out and long texts, from one run of each version. That can be chance. It does show that 0.5.1 did not get worse.
+- **Status drift.** The checker found two cases in v0.5.0 ("ได้ดำเนินมาตรการ" became "มีมาตรการ" in 54, and "การฟื้นฟูที่ยังคงดำเนินต่อไป" became "ยังต้องทำต่อ" in 52) and none in v0.5.1. The two examples that led to the rule, the fund and the "เพชฌฆาตเงียบ" metaphor in text 55, came out right in v0.5.1. The fund was also right in this v0.5.0 run.
+- **The one added fact in v0.5.1** is in text 56: the rewrite says "คือฤดูฝุ่น" in the opening, where the source holds that name back until later. The name is from the source, but it spoils the reveal. In v0.5.0 the added fact is a date in text 51.
+- **Shorter-script warning.** Text 54 was run once more with "ยาวประมาณ 8 นาที" in the request. The rewrite kept 89% of the characters, and the skill reported about 88% left and roughly 7 minutes. This is one try. The scored runs gave no running time.
+- **What the judges said.** All 12 judges noted, unasked, that A and B look like one draft and an edited copy of it, and that they picked the less AI-sounding one. Several said the picked text could still read as AI on its own. So the pick rate, here and in the older tables, shows that the rewrite sounds less like AI than the original. It does not show that a rewrite passes as human writing. At 100% it also cannot separate two versions.
+- **Differences from the steps below.** One rewriter handled up to five texts, not one. For the held-out and long sets, one checker compared both versions of a text against the same fact list without knowing which was which. One v0.5.0 judge did not see the end of text B in four of its six long files. After the v0.5.1 runs, a few words in `SKILL.md` were shortened to fit the size limit; no rule changed.
+- **Not run.** v0.5.1 on the 30 tuning texts, and judges for v0.5.0 on that set.
+
+Results are in `runs/v0.5.0/`, `holdout/runs/v0.5.0/` and `v0.5.1/`, and `longform/runs/v0.5.0-full/` and `v0.5.1/`. `longform/runs/v0.5.0/` is the earlier run on texts 54–56.
+
 ### Held-out check
 
 The rounds tuned the skill on these 30 texts, so they can overfit. `holdout/` has 20 new texts (31–50) whose results were not used to choose any change. They were measured only before round 1 and after round 3, with the strict check (40 trials, 4 judges).
 
-| Version | Rewrite judged human-written | Texts won in both orders | Facts kept | Texts with no fact errors | Facts added |
+| Version | Rewrite picked over the original | Texts won in both orders | Facts kept | Texts with no fact errors | Facts added |
 |---|---|---|---|---|---|
 | v0.3.0 | 37/40 = 92% (80–97%) | 18/20 | 243/272 = 89.3% | 8/20 | 4 |
 | v0.4.0 | 39/40 = 98% (87–100%) | 19/20 | 251/264 = 95.1% | 13/20 | 0 |
@@ -36,7 +58,7 @@ Three more texts (54–56) are narration scripts on PM2.5 in northern Thailand, 
 
 Score a version on this set with `eval.py --longform` and the steps below; three texts make six trials, so use two judges.
 
-| Version | Rewrite judged human-written | Texts won in both orders | Facts kept | Facts lost | Facts added |
+| Version | Rewrite picked over the original | Texts won in both orders | Facts kept | Facts lost | Facts added |
 |---|---|---|---|---|---|
 | v0.4.2 | 6/6 | 3/3 | 205/229 = 89.5% | 4 | 0 |
 | v0.4.3 | 6/6 | 3/3 | 203/212 = 95.8% | 0 | 0 |
@@ -44,7 +66,7 @@ Score a version on this set with `eval.py --longform` and the steps below; three
 
 The v0.4.2 rewrites came from a single agent session that also tested the skill, not from fresh agents, and its first draft cut the script's rhetorical questions and shifted hedges in the middle of the articles. Those misses led to the v0.4.3 changes. The v0.4.3 rewrites came from fresh agents as in step 1 below. Each version had its own fact checker, so the unit counts differ. Most remaining changes in v0.4.3 are small shifts in certainty or cause, such as "โดยไม่มีนักท่องเที่ยว" becoming "เพราะไม่มีนักท่องเที่ยว". Six trials are too few to separate the win rates; the fact numbers are the useful signal here.
 
-The v0.5.0 row uses other texts, so do not read it as a gain over v0.4.3. Texts 51–53 were not run on v0.5.0. The judges had low confidence (2 or 3 of 5), and the Claude script was only lightly edited. The unit counts are approximate.
+The v0.5.0 row uses other texts, so do not read it as a gain over v0.4.3. Texts 51–53 were not part of that run. The judges had low confidence (2 or 3 of 5), and the Claude script was only lightly edited. The unit counts are approximate.
 
 Three tells counted by hand and by search in texts 54–56, before and after:
 
@@ -64,7 +86,7 @@ This is not a ranking of the chatbots. The judges and rewriters are Claude model
 
 The win rate stayed between 92% and 95% in every round. Those differences are within noise, so the rounds improved fact keeping, not how human the text reads.
 
-What this does not show: the judges and fact checkers are AI, and the comparison is against the AI original, not against text a person wrote.
+What this does not show: that a rewrite passes as human writing (see the judges' notes above). The judges and fact checkers are AI, and the comparison is against the AI original, not against text a person wrote.
 
 ## Files
 
