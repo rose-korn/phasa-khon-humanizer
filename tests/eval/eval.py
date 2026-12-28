@@ -97,7 +97,7 @@ def score(base, run):
     k = sum(sum(v) for v in wins.values())
     n = sum(len(v) for v in wins.values())
     both = sum(all(v) for v in wins.values())
-    print(f"Rewrite judged human-written: {pct(k, n)}")
+    print(f"Rewrite picked over original:  {pct(k, n)}")
     print(f"Texts won in both orders:     {pct(both, len(wins))}")
     lost = sorted(r["trial"] for r in rows if r["pick"] != ("B" if r["trial"].endswith("AB") else "A"))
     print(f"Trials lost: {', '.join(lost) or 'none'}")
